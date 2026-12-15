@@ -1,5 +1,28 @@
 # Changelog — SquadKit
 
+## 0.9.4 — 2026-12-15 · `/abrir-mr` e `/review-mr` (ciclo de MR no GitLab) + README do fork
+
+- **Nova skill `/abrir-mr <card(s)>`**: depois do review interno aprovado, abre o MR (GitLab) da
+  entrega e publica a mesma descrição como comentário no card do board. Pré-requisitos checados antes
+  de qualquer chamada: branch pushada, veredito de aprovação na sessão, MR ainda inexistente
+  (idempotente), branch atualizada com a de integração e orçamento de diff (`validar-diff.ps1`).
+  1 card = 1 MR (entrega multi-repo: 1 MR por repo). Alvo sempre a branch de integração (ex.:
+  `develop`), nunca `main`/`prod`. Descrição só com artefato público (varredura anti-vazamento lida de
+  volta da API), com dependências de terceiro e fora de escopo declarados.
+- **Nova skill `/review-mr #card | !MR`**: lê a revisão humana de um MR **aberto** (todas as notas pela
+  API + comentários do card), lista os pedidos item a item e atua — aprovado sem pendência → só reporta
+  no chat; pede ajuste → roteia ao dev da área (mesmo subagente ou um novo com SPEC + diff + texto exato),
+  push na mesma branch (atualiza por merge, nunca rebase), revalidação pelo arquiteto e comentário
+  espelhado **no card e no MR**. Repete a busca de notas antes de fechar o ciclo.
+- **Regra mestre das duas**: nunca mergeia, nunca aprova nem resolve discussão fingindo ser o revisor
+  humano, nunca marca o card como concluído. Merge e fechamento continuam sendo do humano.
+- Fonte única CLI-neutra em `core/orquestracao/abrir-mr.md` e `review-mr.md`; **wrapper de skill hoje só
+  no Claude Code** (`adapters/claude-code/skills/`). Cursor, Antigravity e Codex ainda não têm wrapper.
+- Correção: `abrir-mr.md` apontava para `core/best-practices/humanizador.md`, que não existe no kit —
+  referência removida, critério de redação descrito no próprio arquivo.
+- **README (EN + PT-BR) alinhados ao fork**: clone com `-b v1` apontando para este repositório, aviso e
+  crédito ao projeto original (ethierre), seção "O que há de diferente neste fork" e comandos novos.
+
 ## 0.9.3 — 2026-09-03 · Mapa do Projeto (documentação viva e acessível, atualizada a cada task)
 
 - **Novo artefato de contexto `contexto\MAPA-DO-PROJETO.md`**: um retrato VIVO e em linguagem

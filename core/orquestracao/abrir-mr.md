@@ -48,8 +48,8 @@ ausência dele, usa a forma padrão: linha de abertura (card · o que fecha) →
 `Causa` → `Como resolvi` → `Fora de escopo` (declarado, nunca escondido) → `Evidência/Verificação`
 (saída real de comando colada, nunca "os testes passam") → `Dependências e ordem de merge`.
 
-A prosa é **humanizada e reescrita** a partir do SDD/relatório do dev (`core/best-practices/humanizador.md`)
-— nunca cola trecho do SPEC. Regras que valem sempre:
+A prosa é **humanizada e reescrita** a partir do SDD/relatório do dev, em linguagem natural de quem
+explica a um colega (sem tom de relatório gerado, sem jargão do processo) — nunca cola trecho do SPEC. Regras que valem sempre:
 
 - **Só artefato público.** Nada de `SPEC-*.md`, `CHECKLIST-*.md`, `AD-SQ-*`, "review do arquiteto",
   caminho local (`D:\...`), nome de container ou arquivo que só existe na máquina do líder. Cite o

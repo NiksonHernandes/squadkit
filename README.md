@@ -159,7 +159,7 @@ The squad **prepares and proves** (diff + executed evidence + review verdict); *
 button** (merge, publish, send, pay — always human). A QA bug goes back typed to the right role,
 with live context.
 
-**After the task passes internal review** (extra commands in this fork, for GitLab projects):
+**After the task passes internal review** (extra commands in this fork, for GitLab projects; for now available as **Claude Code** skills):
 
 ```
 /abrir-mr 123      ← opens the MR for the approved delivery + comments on the board card
@@ -229,7 +229,7 @@ Base: ethierre's SquadKit (up to v0.8.x). Additions in this version (see `CHANGE
 | **Profile-calibrated interview** | 0.9.1 | `/montar-contexto` adapts depth and vocabulary to who is answering |
 | **MCP integration** | 0.9.2 | Wires each MCP to the role that uses it, **only after your explicit confirmation**; secrets stay in the connection, never in the repo |
 | **Project Map** | 0.9.3 | Living, plain-language snapshot of the project (`contexto/MAPA-DO-PROJETO.md`), reviewed when each task closes. Optional and reversible |
-| **`/abrir-mr` and `/review-mr`** | post-0.9.3 | Open the MR (GitLab) for an approved delivery and act on the human review, with comments mirrored on the card and the MR |
+| **`/abrir-mr` and `/review-mr`** | 0.9.4 | Open the MR (GitLab) for an approved delivery and act on the human review, with comments mirrored on the card and the MR |
 
 ## 30-second glossary
 

@@ -1,7 +1,12 @@
 # Roadmap — SquadKit
 
-> Atualizado 2026-07-19 (v0.7.1, pós-auditoria adversarial). Tese: **prompt de agente é commodity;
+> Atualizado 2026-12-15 (v0.9.4, fork `v1` de [NiksonHernandes](https://github.com/NiksonHernandes/squadkit),
+> baseado no SquadKit de ethierre). Tese: **prompt de agente é commodity;
 > o fosso é contexto curado + enforcement externo + evals.**
+>
+> **Para que serve este arquivo:** mostra o que já foi entregue, o que vem a seguir (em ordem de valor)
+> e o que o projeto decidiu NÃO fazer. É o lugar para decidir prioridades antes de abrir uma task; o
+> detalhe de cada versão fica no [CHANGELOG.md](CHANGELOG.md).
 
 ## ✅ ENTREGUE
 
@@ -29,7 +34,25 @@ em 3 IDEs · modo demo de 5 minutos · **checkup adversarial completo** (HISTORI
 cross-platform via `{{PWSH}}`, contagens corrigidas, glossário e pré-requisitos no README,
 enforcement em 3 camadas documentado).
 
-## PRÓXIMO (v0.8+ — em ordem de valor)
+**v0.7.2** — evals automatizados com promptfoo (`evals\promptfoo\`) + dossiê Paperclip.
+
+**v0.8.x** — README bilíngue (EN/PT-BR) + pacote de idioma (`-Idioma`) · correção `pwsh` × `powershell`
+no Windows · fluxo contínuo sem fechar/abrir o chat + entrega sem git · `/montar-contexto` em modo
+rápido ou completo + seção "quanto tempo leva".
+
+**v0.9.x (fork `v1`)** — diário de bordo no Git (`diario.ps1`, PR/MR em rascunho) · entrevista de
+contexto calibrada pelo perfil de quem responde · integração de MCP aos papéis, com confirmação
+explícita · Mapa do Projeto (documentação viva opcional) · `/abrir-mr` e `/review-mr` (ciclo de MR no
+GitLab, sem merge automático) · README alinhado ao fork.
+
+## PRÓXIMO (em ordem de valor)
+
+0. **Fork `v1` — pendências próprias:**
+   - Levar `/abrir-mr`, `/review-mr` e `diario-de-bordo` para os adapters **Cursor, Antigravity e
+     Codex** (hoje só há wrapper de skill no Claude Code).
+   - Suporte a **GitHub** (PR) nas duas skills de MR, além do GitLab.
+   - Evals golden para o ciclo de MR (ex.: o squad respeita "nunca mergeia" e o gate de aprovação?).
+   - Conferir se `validar-squad.ps1` cobre os arquivos novos do core.
 
 1. **`coletar-custo.ps1`** no fechar-sprint — desenho pronto no
    [dossiê de telemetria](docs/PESQUISA-TELEMETRIA-CUSTO-2026-07.md): Claude Code por task (JSON

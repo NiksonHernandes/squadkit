@@ -159,7 +159,7 @@ O squad **prepara e prova** (diff + evidência executada + veredito de review); 
 botão** (merge, publicar, enviar, pagar — sempre humano). Bug do QA volta tipado para o papel
 certo, com contexto vivo.
 
-**Depois que a task passa no review interno** (comandos extras deste fork, para projetos com GitLab):
+**Depois que a task passa no review interno** (comandos extras deste fork, para projetos com GitLab; por ora disponíveis como skills do **Claude Code**):
 
 ```
 /abrir-mr 123      ← abre o MR da entrega aprovada + comenta no card do board
@@ -230,7 +230,7 @@ Base: SquadKit de ethierre (até a v0.8.x). Acréscimos desta versão (`CHANGELO
 | **Entrevista calibrada pelo perfil** | 0.9.1 | O `/montar-contexto` adapta profundidade e vocabulário a quem responde |
 | **Integração com MCP** | 0.9.2 | Liga cada MCP ao papel que o usa, **só após confirmação explícita** sua; o segredo fica na conexão, nunca no repositório |
 | **Mapa do Projeto** | 0.9.3 | Retrato vivo e em linguagem acessível do projeto (`contexto/MAPA-DO-PROJETO.md`), revisado ao fechar cada task. Opcional e reversível |
-| **`/abrir-mr` e `/review-mr`** | pós-0.9.3 | Abrem o MR (GitLab) de uma entrega aprovada e atuam sobre a revisão humana, com comentários espelhados no card e no MR |
+| **`/abrir-mr` e `/review-mr`** | 0.9.4 | Abrem o MR (GitLab) de uma entrega aprovada e atuam sobre a revisão humana, com comentários espelhados no card e no MR |
 
 ## Glossário de 30 segundos
 
