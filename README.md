@@ -7,6 +7,11 @@ Developer, content creator, analyst, manager, or organizing your personal life: 
 Works in the AI you already use — Claude Code, Cursor, Google Antigravity, Codex, VS Code Copilot, or any chat.
 Agents **reply in your language** (configurable: English, Portuguese, Spanish…).
 
+> 🍴 **This is an adapted fork** (branch `v1`) of the [original SquadKit by ethierre](https://github.com/ethierre/squadkit),
+> maintained by [NiksonHernandes](https://github.com/NiksonHernandes/squadkit). It adds a progress log, MCP
+> integration, a Project Map and the `/abrir-mr` and `/review-mr` skills — see
+> [what's different in this fork](#-whats-different-in-this-fork). MIT license, original credits kept.
+
 ---
 
 ## The problem
@@ -55,7 +60,7 @@ work. Here the enforcement is **external** (hooks, scripts, evals).
 
 **Step 1 — in the terminal, install the demo** (run from the folder where you want the clone):
 ```powershell
-git clone https://github.com/ethierre/squadkit
+git clone -b v1 https://github.com/NiksonHernandes/squadkit
 # Windows (native PowerShell 5.1 — no PS7 needed):
 powershell -ExecutionPolicy Bypass -File squadkit\demo-squad.ps1
 # macOS/Linux:
@@ -92,7 +97,7 @@ flowchart LR
 ### 1. Install (run from the folder that contains the `squadkit` clone)
 
 ```powershell
-git clone https://github.com/ethierre/squadkit
+git clone -b v1 https://github.com/NiksonHernandes/squadkit
 
 # Windows (native PowerShell 5.1):
 powershell -ExecutionPolicy Bypass -File squadkit\instalar-squad.ps1 -Projeto "MyProject" -Destino "C:\projects\myproject" -Perfil sob-medida -Ide claude
@@ -124,10 +129,16 @@ catalog (reading the `squad/.squadkit.json` manifest) without touching your cont
 
 ### 2. `/montar-contexto` — the knowledge base (ALWAYS first)
 
-Drop your documents into `squad/contexto/` and run it (in the AI's chat). The agent interviews you (max 8 questions),
-reads everything, **hunts for contradictions between documents** and builds the **CANONICAL FACTS**
-— each with evidence. This is what keeps the squad from erring: the May doc says X, the July doc
-says Y, the code says Z — the squad now knows which one wins.
+Drop your documents into `squad/contexto/` and run it (in the AI's chat). The agent interviews you (8 core
+questions, plus follow-ups when needed), reads everything, **hunts for contradictions between documents**
+and builds the **CANONICAL FACTS** — each with evidence. This is what keeps the squad from erring: the
+May doc says X, the July doc says Y, the code says Z — the squad now knows which one wins.
+
+In this fork, the interview also:
+- **adapts to your profile** (layperson, IT/dev, PO/manager or domain expert) — same topic, more technical or simpler questions;
+- has a **fast or full mode** (minimal context to start × in-depth context);
+- asks whether you want to **connect tools via MCP** (Jira, Trello, Figma, GitHub/GitLab, Notion…);
+- asks whether to turn on the **Project Map** (optional living documentation).
 
 ### 3. `/montar-squad` — the team molds to the context
 
@@ -147,6 +158,17 @@ The designer proposes the composition (roles from the catalog of 16 + roles **ge
 The squad **prepares and proves** (diff + executed evidence + review verdict); **you press the
 button** (merge, publish, send, pay — always human). A QA bug goes back typed to the right role,
 with live context.
+
+**After the task passes internal review** (extra commands in this fork, for GitLab projects):
+
+```
+/abrir-mr 123      ← opens the MR for the approved delivery + comments on the board card
+/review-mr #123    ← reads the human review on the MR and fixes, validates, or reports nothing pending
+```
+
+Throughout the task, the **progress log** (`diario-de-bordo`) records progress per milestone in a
+`When | Stage | Update` table, in the `PROGRESSO-<task>.md` file on the `squad/*` branch and in the
+description of a draft PR/MR. The squad **never merges, approves, or marks the card as done**.
 
 ### 5. `/fechar-sprint` — living memory
 
@@ -180,11 +202,12 @@ minutes you spend are minutes you don't spend debugging a confident hallucinatio
 ## Under the hood
 
 ```
-core/            montar-contexto · montar-squad · pipeline · fechar-sprint (single source, any IDE)
+core/            montar-contexto · montar-squad · pipeline · fechar-sprint · diario-de-bordo ·
+                 mapa-do-projeto · abrir-mr · review-mr (single source, any IDE)
                  + best-practices with whenToUse (models, spec, evidence, review, data, content)
 roles/           16 ready-made roles + ROLE-TEMPLATE (meta-template with harness invariants)
 adapters/        claude-code · cursor · antigravity · codex/AGENTS.md · vscode · generic
-scripts/         validate-squad · validate-spec · validate-diff · dashboard · install-git-hook
+scripts/         validate-squad · validate-spec · validate-diff · dashboard · diario · install-git-hook
 evals/           golden scenarios: planted bug · ambiguous spec · sourceless data
 squad/           file-based memory with a single owner: board, decisions, bugs, specs, telemetry
 ```
@@ -195,6 +218,18 @@ dependency graph, complexity >7 splits before dispatch, **rein per task**
 **diff budget** with automatic rejection (`validar-diff.ps1`), mandatory **explain-back**
 (the dev explains the diff in 5 lines), review with **blind layers** and convergence that catches
 **scope creep** (`unrequested`). Git guard across 3 IDEs (detects `--no-verify`).
+
+## 🍴 What's different in this fork
+
+Base: ethierre's SquadKit (up to v0.8.x). Additions in this version (see `CHANGELOG.md` for details):
+
+| Feature | Version | What it does |
+|---|---|---|
+| **Progress log** | 0.9.0 | Records task progress per milestone (table + `PROGRESSO-<task>.md` + draft PR/MR). Helper: `scripts/diario.ps1` |
+| **Profile-calibrated interview** | 0.9.1 | `/montar-contexto` adapts depth and vocabulary to who is answering |
+| **MCP integration** | 0.9.2 | Wires each MCP to the role that uses it, **only after your explicit confirmation**; secrets stay in the connection, never in the repo |
+| **Project Map** | 0.9.3 | Living, plain-language snapshot of the project (`contexto/MAPA-DO-PROJETO.md`), reviewed when each task closes. Optional and reversible |
+| **`/abrir-mr` and `/review-mr`** | post-0.9.3 | Open the MR (GitLab) for an approved delivery and act on the human review, with comments mirrored on the card and the MR |
 
 ## 30-second glossary
 
@@ -221,6 +256,8 @@ Kiro, Devin, Replit et al. mapped).
 ---
 
 ⭐ **If this solves a problem of yours, drop a star** — and open an issue telling us which squad you built.
-Validated in production on a real fintech project (Jul 2026) before becoming a product.
+The original project was validated in production on a real fintech project (Jul 2026) before becoming a product.
+
+Original project: [ethierre/squadkit](https://github.com/ethierre/squadkit) · This fork: [NiksonHernandes/squadkit](https://github.com/NiksonHernandes/squadkit) (branch `v1`)
 
 License: [MIT](LICENSE). Docs are bilingual (EN/PT-BR); command names are in Portuguese, the source language.

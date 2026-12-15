@@ -38,8 +38,9 @@ sobre MR já mergeado (isso é QA pós-merge, acionado pelo humano).
 
 ## Antes de agir
 
-Comenta no card (aba Comentários) algo como **"iniciando verificação"** — sinaliza que o squad está
-processando a revisão, antes de qualquer correção.
+Comenta **no card** (aba Comentários) **e no MR** (nota do GitLab/equivalente) algo como **"iniciando
+verificação"** — sinaliza que o squad está processando a revisão, antes de qualquer correção. A revisão
+externa aconteceu no MR; o acompanhamento tem que aparecer lá também, não só no board.
 
 ## Caso 1 — aprovado, sem pendência
 
@@ -60,8 +61,9 @@ processando a revisão, antes de qualquer correção.
    nesse meio tempo, atualiza por **merge**, nunca rebase — preserva os SHAs que a revisão já citou.
 3. **Confere internamente** (squad-arquiteto revalida o delta contra o SPEC) antes de considerar o
    ponto resolvido — não aceita "a IA disse que corrigiu" sem reexecutar a prova.
-4. **Comenta no card** o que foi feito em cada atualização — texto visível (sem tags/HTML-escape ao
-   reconferir a publicação, não byte a byte).
+4. **Comenta no card E no MR** o que foi feito em cada atualização — texto visível (sem tags/HTML-escape
+   ao reconferir a publicação, não byte a byte). Os dois lados ficam espelhados: quem olha só o MR
+   (revisor) e quem olha só o board (humano) veem o mesmo andamento.
 5. **Repete a busca de notas do MR** antes de fechar o ciclo — revisor ativo pode ter comentado mais
    coisa enquanto o squad trabalhava; se sobrou algo não coberto, diz isso, não finge que está tudo
    atendido.

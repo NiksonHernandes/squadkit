@@ -7,6 +7,11 @@ Dev, criador de conteúdo, analista, gestor ou organizando a vida pessoal: mesmo
 Funciona na IA que você já usa — Claude Code, Cursor, Google Antigravity, Codex, VS Code Copilot ou qualquer chat.
 Os agentes **respondem no seu idioma** (configurável: português, inglês, espanhol…).
 
+> 🍴 **Este é um fork adaptado** (branch `v1`) do [SquadKit original de ethierre](https://github.com/ethierre/squadkit),
+> mantido por [NiksonHernandes](https://github.com/NiksonHernandes/squadkit). Ele acrescenta diário de bordo,
+> integração com MCP, Mapa do Projeto e as skills `/abrir-mr` e `/review-mr` — veja
+> [o que há de diferente neste fork](#-o-que-há-de-diferente-neste-fork). Licença MIT, créditos do projeto original mantidos.
+
 ---
 
 ## O problema
@@ -56,7 +61,7 @@ mas os gates deles são instruções em prompt fiscalizadas pelo mesmo LLM que p
 
 **Passo 1 — no terminal, instale a demo** (rode da pasta onde você quer o clone):
 ```powershell
-git clone https://github.com/ethierre/squadkit
+git clone -b v1 https://github.com/NiksonHernandes/squadkit
 # Windows (PowerShell 5.1 nativo — nao precisa do PS7):
 powershell -ExecutionPolicy Bypass -File squadkit\demo-squad.ps1
 # macOS/Linux:
@@ -93,7 +98,7 @@ flowchart LR
 ### 1. Instale (rode da pasta que contém o clone `squadkit`)
 
 ```powershell
-git clone https://github.com/ethierre/squadkit
+git clone -b v1 https://github.com/NiksonHernandes/squadkit
 
 # Windows (PowerShell 5.1 nativo):
 powershell -ExecutionPolicy Bypass -File squadkit\instalar-squad.ps1 -Projeto "MeuProjeto" -Destino "C:\projetos\meuprojeto" -Perfil sob-medida -Ide claude
@@ -124,10 +129,16 @@ catálogo (lendo o manifesto `squad/.squadkit.json`) sem tocar no seu contexto, 
 
 ### 2. `/montar-contexto` — a base de conhecimento (SEMPRE primeiro)
 
-Jogue seus documentos em `squad/contexto/` e rode (no chat da IA). O agente entrevista você (máx. 8 perguntas),
-lê tudo, **caça contradições entre os documentos** e monta os **FATOS CANÔNICOS** — cada um com
-evidência. É o que faz o squad não errar: doc de maio diz X, doc de julho diz Y, o código diz Z —
-o squad passa a saber qual vale.
+Jogue seus documentos em `squad/contexto/` e rode (no chat da IA). O agente entrevista você (8 perguntas
+de núcleo, mais aprofundamento quando necessário), lê tudo, **caça contradições entre os documentos** e
+monta os **FATOS CANÔNICOS** — cada um com evidência. É o que faz o squad não errar: doc de maio diz X,
+doc de julho diz Y, o código diz Z — o squad passa a saber qual vale.
+
+Neste fork, a entrevista também:
+- **calibra o tom pelo seu perfil** (leigo, TI/dev, PO/gestor ou especialista) — mesmo tema, perguntas mais técnicas ou mais simples;
+- tem **modo rápido ou completo** (contexto mínimo para começar × contexto aprofundado);
+- pergunta se você quer **conectar ferramentas via MCP** (Jira, Trello, Figma, GitHub/GitLab, Notion…);
+- pergunta se você quer ligar o **Mapa do Projeto** (documentação viva, opcional).
 
 ### 3. `/montar-squad` — o time se molda ao contexto
 
@@ -147,6 +158,17 @@ de tráfego? especialista OCR? operações de farmácia?), **você aprova** e, p
 O squad **prepara e prova** (diff + evidência executada + veredito de review); **você aperta o
 botão** (merge, publicar, enviar, pagar — sempre humano). Bug do QA volta tipado para o papel
 certo, com contexto vivo.
+
+**Depois que a task passa no review interno** (comandos extras deste fork, para projetos com GitLab):
+
+```
+/abrir-mr 123      ← abre o MR da entrega aprovada + comenta no card do board
+/review-mr #123    ← lê a revisão humana no MR e corrige, valida ou informa que não há pendência
+```
+
+Ao longo da task, o **diário de bordo** (`diario-de-bordo`) registra o andamento por marco numa
+tabela `Quando | Etapa | Atualização`, no arquivo `PROGRESSO-<task>.md` da branch `squad/*` e na
+descrição de um PR/MR em rascunho. O squad **nunca mergeia, aprova ou marca o card como concluído**.
 
 ### 5. `/fechar-sprint` — memória viva
 
@@ -181,11 +203,12 @@ os minutos que você gasta são os minutos que não gasta depurando uma alucina�
 ## Por dentro
 
 ```
-core/            montar-contexto · montar-squad · esteira · fechar-sprint (fonte única, qualquer IDE)
+core/            montar-contexto · montar-squad · esteira · fechar-sprint · diario-de-bordo ·
+                 mapa-do-projeto · abrir-mr · review-mr (fonte única, qualquer IDE)
                  + best-practices com whenToUse (modelos, spec, evidência, revisão, dados, conteúdo)
 roles/           16 papéis prontos + ROLE-TEMPLATE (meta-template com invariantes de harness)
 adapters/        claude-code · cursor · antigravity · codex/AGENTS.md · vscode · genérico
-scripts/         validar-squad · validar-spec · validar-diff · dashboard · instalar-hook-git
+scripts/         validar-squad · validar-spec · validar-diff · dashboard · diario · instalar-hook-git
 evals/           cenários golden: bug plantado · spec ambígua · dado sem fonte
 squad/           memória em ARQUIVOS com dono único: board, decisões, bugs, specs, telemetria
 ```
@@ -196,6 +219,18 @@ por grafo de dependências, complexidade >7 fatia antes de despachar, **rédea p
 **orçamento de diff** com reprova automática (`validar-diff.ps1`), **explain-back** obrigatório
 (o dev explica o diff em 5 linhas), review com **camadas cegas** e convergência que pega
 **scope creep** (`não-pedido`). Guarda de git em 3 IDEs (detector de `--no-verify`).
+
+## 🍴 O que há de diferente neste fork
+
+Base: SquadKit de ethierre (até a v0.8.x). Acréscimos desta versão (`CHANGELOG.md` tem o detalhe):
+
+| Recurso | Versão | O que faz |
+|---|---|---|
+| **Diário de bordo** | 0.9.0 | Registra o progresso da task por marco (tabela + `PROGRESSO-<task>.md` + PR/MR em rascunho). Helper: `scripts/diario.ps1` |
+| **Entrevista calibrada pelo perfil** | 0.9.1 | O `/montar-contexto` adapta profundidade e vocabulário a quem responde |
+| **Integração com MCP** | 0.9.2 | Liga cada MCP ao papel que o usa, **só após confirmação explícita** sua; o segredo fica na conexão, nunca no repositório |
+| **Mapa do Projeto** | 0.9.3 | Retrato vivo e em linguagem acessível do projeto (`contexto/MAPA-DO-PROJETO.md`), revisado ao fechar cada task. Opcional e reversível |
+| **`/abrir-mr` e `/review-mr`** | pós-0.9.3 | Abrem o MR (GitLab) de uma entrega aprovada e atuam sobre a revisão humana, com comentários espelhados no card e no MR |
 
 ## Glossário de 30 segundos
 
@@ -222,6 +257,8 @@ Devin, Replit e cia. mapeados).
 ---
 
 ⭐ **Se isso resolve um problema seu, deixa a estrela** — e abre uma issue contando qual squad você montou.
-Validado em produção num projeto fintech real (jul/2026) antes de virar produto.
+O projeto original foi validado em produção num projeto fintech real (jul/2026) antes de virar produto.
+
+Projeto original: [ethierre/squadkit](https://github.com/ethierre/squadkit) · Este fork: [NiksonHernandes/squadkit](https://github.com/NiksonHernandes/squadkit) (branch `v1`)
 
 Licença: [MIT](LICENSE).
